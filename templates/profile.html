@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0b1120;
+  --panel:#111827;
+  --line:#263246;
+  --muted:#94a3b8;
+  --blue:#3b82f6;
+  --yellow:#facc15;
+  --green:#22c55e;
+}
+
+body{
+  background:var(--bg);
+  color:white;
+  font-family:'Segoe UI',Arial,sans-serif;
+}
+
+/* layout */
+.app{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  min-height:100vh;
+}
+
+/* sidebar */
+.sidebar{
+  background:#0f172a;
+  border-right:1px solid var(--line);
+  padding:20px;
+  position:sticky;
+  top:0;
+  height:100vh;
+}
+
+.brand{
+  font-size:22px;
+  font-weight:800;
+  margin-bottom:4px;
+}
+
+.subbrand{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+.userbox{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:20px;
+}
+
+.userbox .email{
+  font-size:12px;
+  color:var(--muted);
+  word-break:break-all;
+}
+
+.userbox .money{
+  font-size:26px;
+  font-weight:800;
+  color:var(--yellow);
+  margin-top:6px;
+}
+
+/* nav */
+.nav-title{
+  color:var(--muted);
+  font-size:12px;
+  margin:20px 0 10px;
+  text-transform:uppercase;
+}
+
+.nav a{
+  display:block;
+  padding:10px 12px;
+  border-radius:10px;
+  text-decoration:none;
+  color:#dbeafe;
+  margin-bottom:6px;
+  transition:0.2s;
+}
+
+.nav a:hover{
+  background:#1e293b;
+  transform:translateX(3px);
+}
+
+/* main */
+.main{
+  padding:28px;
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:18px;
+}
+
+/* panels */
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:18px;
+}
+
+/* summary cards */
+.summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+
+.summary div{
+  background:#0b1120;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px;
+  transition:0.2s;
+}
+
+.summary div:hover{
+  transform:translateY(-3px);
+  border-color:#3b82f6;
+}
+
+.summary span{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.summary b{
+  display:block;
+  margin-top:6px;
+  font-size:20px;
+}
+
+.balance{
+  color:var(--yellow);
+  font-size:28px;
+}
+
+/* grid form */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+label{
+  font-size:13px;
+  color:var(--muted);
+  display:block;
+  margin-bottom:6px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#0b1120;
+  color:white;
+}
+
+button{
+  padding:10px 14px;
+  background:var(--blue);
+  border:none;
+  border-radius:10px;
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+button:hover{
+  background:#2563eb;
+  transform:scale(1.03);
+}
+
+.success{
+  background:#14532d;
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:14px;
+}
+
+/* mobile */
+@media(max-width:768px){
+  .app{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    position:relative;
+    height:auto;
+  }
+
+  .summary{
+    grid-template-columns:1fr;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">MyWeb PC</div>
+        <div class="subbrand">Rental control center</div>
+        <div class="userbox">
+            <div class="email">{{.Profile.Email}}</div>
+            <div class="money">{{.Profile.Balance}} baht</div>
+        </div>
+        <nav class="nav">
+            <div class="nav-title">Main</div>
+            <a href="/dashboard">Dashboard</a>
+            <a class="active" href="/profile">Profile</a>
+            <a href="/topup">Top up</a>
+            {{if .IsAdmin}}<div class="nav-title">Admin</div><a href="/admin">Admin Panel</a>{{end}}
+            <div class="nav-title">Session</div>
+            <a href="/logout">Logout</a>
+        </nav>
+    </aside>
+    <main class="main">
+        <div class="eyebrow">Account details</div>
+        <h1>User Profile</h1>
+        {{if .Saved}}<div class="success">Profile saved</div>{{end}}
+        <section class="panel summary">
+            <div><span>Email</span><b>{{.Profile.Email}}</b></div>
+            <div><span>Role</span><b>{{.Profile.Role}}</b></div>
+            <div><span>Balance</span><b class="balance">{{.Profile.Balance}} baht</b></div>
+        </section>
+        <form method="POST" class="panel">
+            <h2>Personal Info</h2>
+            <div class="grid">
+                <div><label>Phone</label><input name="phone" value="{{.Profile.Phone}}"></div>
+                <div><label>Thai name</label><input name="name_th" value="{{.Profile.NameTH}}"></div>
+                <div><label>English name</label><input name="name_en" value="{{.Profile.NameEN}}"></div>
+                <div><label>Contact</label><input name="contact" value="{{.Profile.Contact}}"></div>
+            </div>
+            <p><button type="submit">Save Profile</button></p>
+        </form>
+    </main>
+</div>
+</body>
+</html>

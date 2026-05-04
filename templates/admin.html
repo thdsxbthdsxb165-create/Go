@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin</title>
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+:root{
+  --bg:#0b1120;
+  --panel:#111827;
+  --line:#263246;
+  --muted:#94a3b8;
+  --blue:#3b82f6;
+  --green:#22c55e;
+  --red:#ef4444;
+  --yellow:#facc15;
+}
+
+body{
+  background:var(--bg);
+  color:white;
+  font-family:'Segoe UI',Arial,sans-serif;
+  line-height:1.4;
+}
+
+/* layout */
+.app{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  min-height:100vh;
+}
+
+/* sidebar */
+.sidebar{
+  background:#0f172a;
+  border-right:1px solid var(--line);
+  padding:22px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+}
+
+.brand{
+  font-size:22px;
+  font-weight:900;
+}
+
+.subbrand{
+  color:var(--muted);
+  font-size:13px;
+  margin:6px 0 22px;
+}
+
+/* user */
+.userbox{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:18px;
+  color:#cbd5e1;
+  word-break:break-word;
+}
+
+/* nav */
+.nav-title{
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+  margin:18px 0 10px;
+  letter-spacing:1px;
+}
+
+.nav a{
+  display:flex;
+  padding:10px 12px;
+  border-radius:10px;
+  text-decoration:none;
+  color:#dbeafe;
+  margin-bottom:6px;
+  transition:0.2s;
+}
+
+.nav a:hover,
+.nav a.active{
+  background:#1e293b;
+  transform:translateX(3px);
+}
+
+/* main */
+.main{
+  padding:28px;
+  min-width:0;
+}
+
+h1{
+  font-size:32px;
+  margin-bottom:18px;
+  letter-spacing:-0.5px;
+}
+
+.eyebrow{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:6px;
+}
+
+/* message */
+.message{
+  background:#14532d;
+  padding:10px 14px;
+  border-radius:10px;
+  margin-bottom:14px;
+}
+
+/* panel */
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:22px;
+}
+
+.panel h2{
+  font-size:18px;
+  margin-bottom:12px;
+}
+
+/* table */
+.scroll{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+th,td{
+  padding:10px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+}
+
+th{
+  background:#0b1120;
+  color:#cbd5e1;
+  font-size:12px;
+  text-transform:uppercase;
+}
+
+/* inputs */
+input,select{
+  width:100%;
+  padding:9px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#0b1120;
+  color:white;
+  outline:none;
+}
+
+input:focus,select:focus{
+  border-color:var(--blue);
+}
+
+/* buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 12px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-weight:800;
+  color:white;
+  text-decoration:none;
+  transition:0.2s;
+}
+
+.btn:hover{
+  transform:translateY(-1px);
+  filter:brightness(1.1);
+}
+
+.btn.danger{background:var(--red)}
+.btn.ok{background:var(--green)}
+.btn.warn{background:#ca8a04}
+.btn{background:var(--blue)}
+
+/* status */
+.pending{color:var(--yellow)}
+.approved{color:var(--green)}
+.rejected{color:var(--red)}
+
+.status-chip{
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  font-size:12px;
+}
+
+.status-chip.ready{
+  color:var(--green);
+  border-color:rgba(34,197,94,.4);
+}
+
+.status-chip.busy{
+  color:var(--red);
+  border-color:rgba(239,68,68,.4);
+}
+
+/* form grid */
+.pc-form{
+  display:grid;
+  grid-template-columns:1fr 2fr 130px 120px;
+  gap:10px;
+  align-items:end;
+}
+
+/* responsive */
+@media(max-width:980px){
+  .app{
+    grid-template-columns:1fr;
+  }
+
+  .sidebar{
+    position:relative;
+    height:auto;
+  }
+
+  .main{
+    padding:16px;
+  }
+
+  .pc-form{
+    grid-template-columns:1fr;
+  }
+
+  table{
+    font-size:13px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">MyWeb PC</div>
+        <div class="subbrand">Administration</div>
+        <div class="userbox">{{.Email}}</div>
+        <nav class="nav">
+            <div class="nav-title">Main</div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/profile">Profile</a>
+            <a href="/topup">Top up</a>
+            <div class="nav-title">Admin</div>
+            <a class="active" href="/admin">Admin Panel</a>
+            <div class="nav-title">Session</div>
+            <a href="/logout">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <div class="eyebrow">System control</div>
+        <h1>Admin Panel</h1>
+        {{if .Message}}<div class="message">Done: {{.Message}}</div>{{end}}
+
+        <section class="panel">
+            <h2>Top-up Requests</h2>
+            <div class="scroll">
+            <table>
+                <tr><th>ID</th><th>User</th><th>Amount</th><th>Status</th><th>Created</th><th>Note</th><th>Action</th></tr>
+                {{range .Topups}}
+                <tr>
+                    <td>{{.ID}}</td>
+                    <td>{{.Email}}</td>
+                    <td>{{.Amount}} baht</td>
+                    <td class="{{.Status}}">{{.Status}}</td>
+                    <td>{{.CreatedAt}}</td>
+                    <td>{{.Note}}</td>
+                    <td>
+                        {{if eq .Status "pending"}}
+                        <div class="action-group">
+                            <form class="action-form" method="POST" action="/admin/topup/action"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="action" value="approve"><button class="btn ok slim" type="submit">Approve</button></form>
+                            <form class="action-form" method="POST" action="/admin/topup/action"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="action" value="reject"><button class="btn danger slim" type="submit">Reject</button></form>
+                        </div>
+                        {{else}}By {{.ProcessedBy}}<br>{{.ProcessedAt}}{{end}}
+                    </td>
+                </tr>
+                {{end}}
+            </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>PC Management</h2>
+            <form class="pc-form" method="POST" action="/admin/pc/save">
+                <div><label>Name</label><input name="name" placeholder="PC-01" required></div>
+                <div><label>Spec</label><input name="spec" placeholder="CPU / GPU / RAM / Monitor"></div>
+                <div><label>Price/hour</label><input name="price" type="number" min="0" value="20" required></div>
+                <button class="btn" type="submit">Add PC</button>
+            </form>
+            <div class="scroll">
+            <table>
+                <tr><th>ID</th><th>Name</th><th>Spec</th><th>Price</th><th>Status</th><th>Action</th></tr>
+                {{range .PCs}}
+                <tr>
+                    <td>{{.ID}}<form id="pc-save-{{.ID}}" method="POST" action="/admin/pc/save"><input type="hidden" name="id" value="{{.ID}}"></form></td>
+                    <td><input form="pc-save-{{.ID}}" name="name" value="{{.Name}}" required></td>
+                    <td><input form="pc-save-{{.ID}}" name="spec" value="{{.Spec}}"></td>
+                    <td><input form="pc-save-{{.ID}}" name="price" type="number" min="0" value="{{.Price}}" required></td>
+                    <td>{{if .IsBusy}}<span class="status-chip busy">Busy: {{.UserEmail}}</span>{{else}}<span class="status-chip ready">Available</span>{{end}}</td>
+                    <td>
+                        <div class="action-group">
+                            <button form="pc-save-{{.ID}}" class="btn slim" type="submit">Save</button>
+                            <form class="action-form" method="POST" action="/admin/pc/action"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="action" value="reset"><button class="btn warn slim" type="submit">Release</button></form>
+                            <form class="action-form" method="POST" action="/admin/pc/action"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="action" value="delete"><button class="btn danger slim" type="submit">Delete</button></form>
+                        </div>
+                    </td>
+                </tr>
+                {{end}}
+            </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>User Management</h2>
+            <div class="scroll">
+            <table>
+                <tr><th>Email</th><th>Balance</th><th>Role</th><th>Phone</th><th>Thai Name</th><th>English Name</th><th>Contact</th><th>Action</th></tr>
+                {{range .Users}}
+                <tr>
+                    <td>{{.Email}}<form id="user-save-{{.Email}}" method="POST" action="/admin/user/update"><input type="hidden" name="email" value="{{.Email}}"></form></td>
+                    <td><input form="user-save-{{.Email}}" name="balance" type="number" min="0" value="{{.Balance}}"></td>
+                    <td><select form="user-save-{{.Email}}" name="role"><option value="user" {{if eq .Role "user"}}selected{{end}}>user</option><option value="admin" {{if eq .Role "admin"}}selected{{end}}>admin</option></select></td>
+                    <td><input form="user-save-{{.Email}}" name="phone" value="{{.Phone}}"></td>
+                    <td><input form="user-save-{{.Email}}" name="name_th" value="{{.NameTH}}"></td>
+                    <td><input form="user-save-{{.Email}}" name="name_en" value="{{.NameEN}}"></td>
+                    <td><input form="user-save-{{.Email}}" name="contact" value="{{.Contact}}"></td>
+                    <td><button form="user-save-{{.Email}}" class="btn slim" type="submit">Save</button></td>
+                </tr>
+                {{end}}
+            </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
